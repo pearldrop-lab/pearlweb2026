@@ -1,0 +1,502 @@
+<meta name="color-scheme" content="dark">
+<title>Pearldrop — 2026 Site Treatment</title>
+<style>
+  :root{
+    --abyss:#04101E;
+    --abyss-2:#071A30;
+    --current:#0A2A52;
+    --azure:#1B9FE8;
+    --cyan:#53D5F9;
+    --ice:#C9EBFB;
+    --foam:#F2FAFF;
+    --dim:#7FA8C6;
+    --line:rgba(83,213,249,.16);
+    --display:'Futura','Avenir Next','Century Gothic','Trebuchet MS',sans-serif;
+    --body:'Avenir','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --mono:'SF Mono','Cascadia Code',Consolas,'Liberation Mono',monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--abyss);
+    color:var(--ice);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--azure);color:var(--abyss)}
+
+  /* ---------- shared scene chrome ---------- */
+  .scene{position:relative;padding:9rem clamp(1.25rem,6vw,7rem);max-width:1500px;margin:0 auto}
+  .scene + .scene{border-top:1px solid var(--line)}
+  .slate{
+    display:flex;align-items:center;gap:1rem;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;
+    color:var(--cyan);text-transform:uppercase;margin-bottom:2.5rem;
+  }
+  .slate::before{content:"";width:2.4rem;height:1px;background:var(--cyan)}
+  .slate b{color:var(--dim);font-weight:400}
+  h1,h2,h3{font-family:var(--display);font-weight:700;color:var(--foam);text-wrap:balance;line-height:1.04}
+  h2{font-size:clamp(2.1rem,4.6vw,3.6rem);letter-spacing:-.015em;margin-bottom:1.6rem}
+  h3{font-size:1.15rem;letter-spacing:.02em;margin-bottom:.6rem}
+  p{max-width:62ch}
+  .lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--ice);max-width:56ch}
+  .note{font-family:var(--mono);font-size:.78rem;color:var(--dim);line-height:1.7;max-width:58ch}
+  .note em{color:var(--cyan);font-style:normal}
+  a{color:var(--cyan)}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---------- SCENE 00 · cover ---------- */
+  .cover{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:6rem clamp(1.25rem,6vw,7rem) 4rem;max-width:1500px;margin:0 auto;position:relative;
+  }
+  .cover-grid{display:flex;flex-wrap:wrap;align-items:center;gap:4rem}
+  .cover-copy{flex:1 1 30rem;min-width:0}
+  .kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase;margin-bottom:2rem}
+  .cover h1{font-size:clamp(3rem,8.5vw,7.2rem);letter-spacing:-.02em;margin-bottom:1.8rem}
+  .cover h1 .alt{color:var(--azure)}
+  .cover .lede{margin-bottom:2.6rem}
+  .scroll-cue{font-family:var(--mono);font-size:.72rem;letter-spacing:.25em;color:var(--dim);text-transform:uppercase;display:inline-flex;align-items:center;gap:.8rem}
+  .scroll-cue::after{content:"";width:1px;height:2.6rem;background:linear-gradient(var(--cyan),transparent);animation:drip 2.2s ease infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* the pearl (logo homage, cursor-tracking pupil) */
+  .pearl-wrap{flex:0 1 24rem;display:flex;justify-content:center}
+  .pearl{
+    position:relative;width:min(21rem,58vw);aspect-ratio:1;border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 28%,#4ecdf5 0%,#1b9fe8 42%,#0d55a6 74%,#0a2a52 100%);
+    box-shadow:
+      inset -14px -18px 40px rgba(4,16,30,.55),
+      inset 10px 12px 30px rgba(201,235,251,.25),
+      0 0 90px rgba(27,159,232,.28);
+  }
+  .pearl .lume{position:absolute;inset:6%;border-radius:50%;
+    background:radial-gradient(circle at 26% 72%,rgba(201,235,251,.5),transparent 46%)}
+  .pearl .iris{position:absolute;inset:22%;border-radius:50%;
+    background:radial-gradient(circle at 42% 40%,#53d5f9 0%,#2cb4ee 55%,#1b9fe8 100%);
+    transition:transform .18s ease-out}
+  .pearl .pupil{position:absolute;inset:34%;border-radius:50%;
+    background:radial-gradient(circle at 45% 42%,#1b86d8 0%,#0d55a6 70%,#0a2a52 100%);
+    display:flex;align-items:center;justify-content:center}
+  .pearl .dot{width:22%;aspect-ratio:1;border-radius:50%;background:var(--foam);
+    box-shadow:0 0 18px rgba(242,250,255,.8)}
+
+  /* ---------- SCENE 02 · colour ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:3rem 0 2rem}
+  .sw{padding:1.1rem 1rem 1rem;min-height:11rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.15rem}
+  .sw b{font-family:var(--display);font-size:.95rem;letter-spacing:.02em}
+  .sw span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;opacity:.85}
+  .ratio{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:2.2rem 0 .8rem;max-width:46rem}
+  .ratio i{display:block;height:100%}
+  .ratio-key{display:flex;flex-wrap:wrap;gap:1.6rem;font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.06em}
+  .ratio-key i{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;margin-right:.45rem;vertical-align:-1px}
+
+  /* ---------- SCENE 03 · type ---------- */
+  .type-spec{display:grid;gap:2.6rem;margin-top:3rem}
+  .spec-row{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:2rem;align-items:baseline;border-top:1px solid var(--line);padding-top:1.6rem}
+  .spec-row .note{margin:0}
+  .spec-display{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,4.2rem);color:var(--foam);letter-spacing:-.02em;line-height:1.02}
+  .spec-sub{font-family:var(--display);font-weight:500;font-size:1.35rem;color:var(--ice)}
+  .spec-body{font-size:1rem;color:var(--ice);max-width:58ch}
+  .spec-mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}
+  @media(max-width:640px){.spec-row{grid-template-columns:1fr;gap:.7rem}}
+
+  /* ---------- SCENE 04 · the turn (scroll scrub) ---------- */
+  .turn{position:relative;height:340vh;border-top:1px solid var(--line)}
+  .turn .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .turn canvas{position:absolute;inset:0;width:100%;height:100%}
+  .turn .stage-slate{position:absolute;top:2.2rem;left:clamp(1.25rem,6vw,7rem);z-index:3}
+  .turn-cue{position:absolute;bottom:2.4rem;left:50%;transform:translateX(-50%);
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;transition:opacity .5s;z-index:3}
+  .turn-headline{
+    position:relative;z-index:2;text-align:center;padding:0 1.5rem;
+    opacity:0;transform:scale(.96);transition:opacity .6s ease,transform .6s ease;pointer-events:none;
+  }
+  .turn-headline.on{opacity:1;transform:none}
+  .turn-headline h2{font-size:clamp(2.6rem,7.5vw,6.4rem);margin-bottom:1rem;text-shadow:0 0 60px rgba(4,16,30,.9)}
+  .turn-headline p{font-family:var(--mono);font-size:.8rem;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;max-width:none}
+
+  /* ---------- storyboard ---------- */
+  .board{margin-top:3rem;border-top:1px solid var(--line)}
+  .brow{display:grid;grid-template-columns:4.5rem 13rem 1fr 1fr;gap:1.5rem;padding:1.3rem 0;border-bottom:1px solid var(--line);align-items:start}
+  .brow .s{font-family:var(--mono);color:var(--cyan);font-size:.8rem;letter-spacing:.1em;padding-top:.2rem}
+  .brow h3{margin:0}
+  .brow p{font-size:.95rem;margin:0;max-width:none}
+  .brow .beh{font-family:var(--mono);font-size:.76rem;color:var(--dim);line-height:1.7}
+  .brow .beh em{color:var(--cyan);font-style:normal}
+  @media(max-width:880px){.brow{grid-template-columns:3rem 1fr}.brow .what{grid-column:2}.brow .beh{grid-column:2}}
+
+  /* ---------- copy deck ---------- */
+  .deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.4rem;margin-top:3rem}
+  .card{border:1px solid var(--line);background:linear-gradient(180deg,var(--abyss-2),transparent);padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:.8rem}
+  .card .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:var(--cyan);text-transform:uppercase}
+  .card .head{font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1.15;color:var(--foam);letter-spacing:-.01em}
+  .card p{font-size:.92rem;color:var(--dim);margin:0;max-width:none}
+  .card.primary{border-color:rgba(83,213,249,.5);box-shadow:0 0 40px rgba(27,159,232,.12)}
+
+  /* clients marquee */
+  .marquee{overflow:hidden;border-block:1px solid var(--line);padding:1.4rem 0;margin-top:3.4rem;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee .row{display:flex;gap:4.5rem;width:max-content;animation:slide 28s linear infinite;font-family:var(--display);font-weight:500;font-size:1.15rem;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* build notes */
+  .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.4rem;margin-top:3rem}
+  .paths .card ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;font-size:.92rem;color:var(--ice)}
+  .paths .card li::before{content:"— ";color:var(--azure)}
+  .budget{margin-top:2.6rem}
+  .budget table{border-collapse:collapse;font-size:.9rem;min-width:34rem}
+  .budget-scroll{overflow-x:auto}
+  .budget th,.budget td{text-align:left;padding:.6rem 2rem .6rem 0;border-bottom:1px solid var(--line)}
+  .budget th{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;font-weight:400}
+  .budget td:last-child{font-family:var(--mono);font-size:.82rem;color:var(--foam);font-variant-numeric:tabular-nums}
+
+  footer{padding:6rem clamp(1.25rem,6vw,7rem);max-width:1500px;margin:0 auto;border-top:1px solid var(--line)}
+  footer .head{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--foam);margin-bottom:1.2rem}
+
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .scroll-cue::after,.marquee .row{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+
+<!-- ═══════════════ SCENE 00 · COVER ═══════════════ -->
+<header class="cover">
+  <div class="cover-grid">
+    <div class="cover-copy">
+      <p class="kicker">Pearldrop · Site treatment · v1 · July 2026</p>
+      <h1>We make <span class="alt">heads turn.</span></h1>
+      <p class="lede">A director's treatment for the new pearldrop.com — a site built like the films you sell: dark room, bright screen, and one idea the viewer can't look away from. Every colour on this page is pulled from the pearl.</p>
+      <span class="scroll-cue">Scroll to roll</span>
+    </div>
+    <div class="pearl-wrap" aria-hidden="true">
+      <div class="pearl" id="pearl">
+        <div class="lume"></div>
+        <div class="iris" id="iris">
+          <div class="pupil"><div class="dot"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ SCENE 01 · THE IDEA ═══════════════ -->
+<section class="scene">
+  <div class="slate"><span>Scene 01</span><b>The idea</b></div>
+  <h2 class="rv">The site is a screening room, not a brochure.</h2>
+  <p class="lede rv">Big brands don't hire the agency with the longest services list — they hire the one whose own house looks like the work. So the new pearldrop.com behaves like cinema: near-black blue grounds, one luminous subject per screen, motion that responds to the viewer instead of playing at them. The pearl in the logo is already an eye and a lens. We make it the protagonist.</p>
+  <p class="note rv">Rule of the whole site: <em>at any scroll position, exactly one thing is moving</em> — the thing you're meant to watch. Everything else holds still.</p>
+</section>
+
+<!-- ═══════════════ SCENE 02 · COLOUR ═══════════════ -->
+<section class="scene">
+  <div class="slate"><span>Scene 02</span><b>Colour · sampled from the logo</b></div>
+  <h2 class="rv">Six blues. Nothing else.</h2>
+  <p class="rv">The logo's sphere already contains an entire palette — from near-black navy at the rim to white at the highlight. Committing to blue-only is the power move: it reads as total confidence, and it makes any full-colour film thumbnail detonate against it.</p>
+
+  <div class="swatches rv">
+    <div class="sw" style="background:#04101E"><b style="color:#C9EBFB">Abyss</b><span style="color:#7FA8C6">#04101E · ground</span></div>
+    <div class="sw" style="background:#0A2A52"><b style="color:#C9EBFB">Deep Current</b><span style="color:#9CC4DF">#0A2A52 · panels, rim</span></div>
+    <div class="sw" style="background:#1B9FE8"><b style="color:#04101E">Pearl Azure</b><span style="color:#04314F">#1B9FE8 · brand, links</span></div>
+    <div class="sw" style="background:#53D5F9"><b style="color:#04101E">Signal Cyan</b><span style="color:#064154">#53D5F9 · action, focus</span></div>
+    <div class="sw" style="background:#C9EBFB"><b style="color:#0A2A52">Ice</b><span style="color:#33608B">#C9EBFB · body text</span></div>
+    <div class="sw" style="background:#F2FAFF"><b style="color:#0A2A52">Foam</b><span style="color:#33608B">#F2FAFF · headlines</span></div>
+  </div>
+
+  <div class="ratio rv" aria-hidden="true">
+    <i style="width:72%;background:#04101E;border:1px solid #0A2A52"></i><i style="width:14%;background:#0A2A52"></i><i style="width:8%;background:#1B9FE8"></i><i style="width:4%;background:#53D5F9"></i><i style="width:2%;background:#F2FAFF"></i>
+  </div>
+  <p class="ratio-key rv"><span><i style="background:#04101E;border:1px solid #0A2A52"></i>72% abyss</span><span><i style="background:#0A2A52"></i>14% current</span><span><i style="background:#1B9FE8"></i>8% azure</span><span><i style="background:#53D5F9"></i>4% cyan</span><span><i style="background:#F2FAFF"></i>2% foam</span></p>
+  <p class="note rv">Cyan is <em>spent, never scattered</em> — one CTA, one focus ring, one moving element per viewport. The film work supplies all other colour.</p>
+</section>
+
+<!-- ═══════════════ SCENE 03 · TYPE ═══════════════ -->
+<section class="scene">
+  <div class="slate"><span>Scene 03</span><b>Typography</b></div>
+  <h2 class="rv">Geometric, like the wordmark.</h2>
+  <p class="rv">The logo is set in a round geometric lowercase — perfect circles in the p, e, a, d, o. The site type should be its big sibling: a geometric grotesk with real weight for headlines. Recommended licence: <strong>Aeonik</strong> (first choice) or <strong>PP Neue Montreal</strong>. This page previews the voice with a system geometric stack.</p>
+
+  <div class="type-spec">
+    <div class="spec-row rv">
+      <p class="note">Display / H1<br>Aeonik Bold · −2% tracking</p>
+      <p class="spec-display">Video worth staring&nbsp;at.</p>
+    </div>
+    <div class="spec-row rv">
+      <p class="note">Subhead / H3<br>Aeonik Medium</p>
+      <p class="spec-sub">Cameras, crews, and calm under pressure.</p>
+    </div>
+    <div class="spec-row rv">
+      <p class="note">Body<br>Aeonik Regular · 17px / 1.65</p>
+      <p class="spec-body">Since 2003 we've made corporate film feel like cinema — for Johnson &amp; Johnson, QinetiQ, Elsevier and the Department for Education. Shot in Hertfordshire. Watched everywhere.</p>
+    </div>
+    <div class="spec-row rv">
+      <p class="note">Slate / labels<br>Mono · +22% tracking</p>
+      <p class="spec-mono">Scene 04 · Ext. Stevenage — Day</p>
+    </div>
+  </div>
+  <p class="note rv" style="margin-top:2.4rem">The mono "slate" voice is the signature detail: section labels, timecodes and captions styled like camera notes — <em>Scene 02 · Colour</em> — so the whole site reads as a shooting script.</p>
+</section>
+
+<!-- ═══════════════ SCENE 04 · HERO CONCEPT A — THE TURN ═══════════════ -->
+<section class="turn" id="turn" aria-label="Hero concept A demo: a head turns as you scroll">
+  <div class="stage">
+    <canvas id="headCanvas" aria-hidden="true"></canvas>
+    <div class="slate stage-slate"><span>Scene 04</span><b>Hero concept A · “The Turn” · live demo — scroll</b></div>
+    <div class="turn-headline" id="turnHeadline">
+      <h2>We make heads turn.</h2>
+      <p>Pearldrop · Film &amp; animation for brands that refuse to be ignored</p>
+    </div>
+    <p class="turn-cue" id="turnCue">Scroll — the head turns to face you</p>
+  </div>
+</section>
+<section class="scene">
+  <p class="lede rv">You arrive on the back of a head, filling the frame in near-darkness. As you scroll, it turns — and when it meets your eyes, the line lands: <strong>“We make heads turn.”</strong> The scroll <em>is</em> the edit. Nobody forgets the site that looked back at them.</p>
+  <p class="note rv">Production build: a filmed or 3D-rendered head exported as a ~120-frame sequence, scrubbed on a canvas by scroll position (the Apple technique). The particle head above is this document's stand-in — ironically, it's also a legitimate art direction. Casting idea: <em>real Pearldrop crew members' heads</em>, one per visit, credited like a cast list. Reduced-motion visitors get the final frame and headline immediately.</p>
+</section>
+
+<!-- ═══════════════ SCENE 05 · HERO CONCEPT B — THE PEARL LENS ═══════════════ -->
+<section class="scene">
+  <div class="slate"><span>Scene 05</span><b>Hero concept B · “The Pearl Lens”</b></div>
+  <h2 class="rv">The logo becomes the lens.</h2>
+  <p class="lede rv">Alternative open: the pearl from the logo floats huge and alive — it tracks your cursor like an eye (try the one on the cover). On scroll it dilates like an iris and you fall <em>through</em> it into the showreel, which is already playing. The brand mark is literally the aperture every story passes through.</p>
+  <p class="note rv">Copy over the pearl: <em>“Look closer.”</em> → iris opens → reel. This concept is cheaper to build than The Turn (WebGL sphere or layered video, no shoot) and doubles as the site-wide loading motif and cursor. The two concepts can also combine: pearl first, head-turn inside the reel.</p>
+</section>
+
+<!-- ═══════════════ SCENE 06 · MOTION LANGUAGE ═══════════════ -->
+<section class="scene">
+  <div class="slate"><span>Scene 06</span><b>Motion language</b></div>
+  <h2 class="rv">Everything moves like a camera.</h2>
+  <div class="board rv">
+    <div class="brow"><span class="s">M-01</span><h3>Dolly reveals</h3><p class="what">Sections don't fade in — they ease up 24px like a dolly-up, one beat after the slate label.</p><p class="beh">translateY 24→0 · 0.8s · <em>cubic-bezier(.2,.7,.2,1)</em></p></div>
+    <div class="brow"><span class="s">M-02</span><h3>Rack-focus hovers</h3><p class="what">Hovering a film card sharpens it and softly defocuses its siblings — like pulling focus across a scene.</p><p class="beh">siblings: blur(6px) opacity .45 · target: scale 1.02</p></div>
+    <div class="brow"><span class="s">M-03</span><h3>Scrub set-pieces</h3><p class="what">One sticky scroll-scrubbed sequence per page maximum (the head, the pearl, a case-study rig).</p><p class="beh">sticky 100vh inside 300–340vh · scroll = timeline</p></div>
+    <div class="brow"><span class="s">M-04</span><h3>Timecode ticker</h3><p class="what">A thin mono timecode runs up the page edge, counting scroll like tape — the whole visit is one take.</p><p class="beh">fixed rail · TC = scroll% mapped to 00:00:00:00</p></div>
+    <div class="brow"><span class="s">M-05</span><h3>Respect the audience</h3><p class="what">prefers-reduced-motion collapses every effect to a cut. No autoplaying audio, ever.</p><p class="beh">all M-0x gated · poster frames served</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ SCENE 07 · HOMEPAGE FLOW ═══════════════ -->
+<section class="scene">
+  <div class="slate"><span>Scene 07</span><b>Homepage · shot list</b></div>
+  <h2 class="rv">Nine screens, one take.</h2>
+  <div class="board rv">
+    <div class="brow"><span class="s">S1</span><h3>The Turn</h3><p class="what">Head-turn hero. “We make heads turn.” CTA: <strong>Watch the reel</strong>.</p><p class="beh">scroll-scrubbed frame sequence · headline at 75%</p></div>
+    <div class="brow"><span class="s">S2</span><h3>Proof bar</h3><p class="what">“Trusted on set by” — J&amp;J, QinetiQ, Elsevier, Thomas Pink, Dept. for Education.</p><p class="beh">slow marquee · pauses on hover</p></div>
+    <div class="brow"><span class="s">S3</span><h3>The reel</h3><p class="what">Full-bleed showreel behind glass; click removes the UI entirely — lights down.</p><p class="beh">facade poster · player loads on intent</p></div>
+    <div class="brow"><span class="s">S4</span><h3>Three crafts</h3><p class="what">Live Action / Animation / AI Production as three tall film cells.</p><p class="beh">rack-focus hover (M-02) · cell plays 3s loop</p></div>
+    <div class="brow"><span class="s">S5</span><h3>Featured film</h3><p class="what">One case study told like a trailer: client, brief, 20-word story, result.</p><p class="beh">pinned frame · copy scrolls past stills</p></div>
+    <div class="brow"><span class="s">S6</span><h3>Numbers</h3><p class="what">Since 2003 · countries filmed in · films delivered <em>(confirm figures)</em>.</p><p class="beh">tabular counters roll on entry</p></div>
+    <div class="brow"><span class="s">S7</span><h3>Voices</h3><p class="what">Testimonials as subtitle cards over freeze-frames — quotes set like captions.</p><p class="beh">auto-advance 6s · swipe on touch</p></div>
+    <div class="brow"><span class="s">S8</span><h3>The pearl, again</h3><p class="what">Pearl returns small, tracking the cursor one last time above the CTA.</p><p class="beh">eye-tracking (cover demo) · idle blink</p></div>
+    <div class="brow"><span class="s">S9</span><h3>Call sheet</h3><p class="what">“Tell us what needs watching.” Form styled as a call sheet. Studio, map, phone.</p><p class="beh">static — the one screen that holds still</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ SCENE 08 · COPY DECK ═══════════════ -->
+<section class="scene">
+  <div class="slate"><span>Scene 08</span><b>Copy deck</b></div>
+  <h2 class="rv">Words that hold the room.</h2>
+
+  <div class="deck">
+    <div class="card primary rv">
+      <span class="tag">Hero · recommended</span>
+      <span class="head">We make heads turn.</span>
+      <p>Pairs with Concept A literally. Five words, owns the hero mechanic, and says exactly what a video agency is for.</p>
+    </div>
+    <div class="card rv">
+      <span class="tag">Hero · alt 1</span>
+      <span class="head">Video worth staring at.</span>
+      <p>Blunter, product-first. Works if the hero opens straight on the reel.</p>
+    </div>
+    <div class="card rv">
+      <span class="tag">Hero · alt 2</span>
+      <span class="head">Twenty years of making people look.</span>
+      <p>Leads with the 2003 heritage — the quiet-confidence read for enterprise buyers.</p>
+    </div>
+    <div class="card rv">
+      <span class="tag">Subhead</span>
+      <span class="head" style="font-size:1.15rem">Film &amp; animation with cinema blood in its veins. Shot in Hertfordshire. Watched everywhere.</span>
+      <p>One line of place, one line of ambition.</p>
+    </div>
+    <div class="card rv">
+      <span class="tag">Crafts</span>
+      <span class="head" style="font-size:1.15rem">Live Action — cameras, crews, calm.<br>Animation — characters with a pulse.<br>AI Production — new tools, old-school storytelling.</span>
+      <p>Three crafts, three rhythms, no jargon.</p>
+    </div>
+    <div class="card rv">
+      <span class="tag">CTA pair</span>
+      <span class="head" style="font-size:1.15rem">Watch the reel&ensp;·&ensp;Tell us what needs watching</span>
+      <p>Primary is passive-friendly (low commitment); the contact CTA keeps the watching motif and invites a brief, not a "quote".</p>
+    </div>
+  </div>
+
+  <div class="marquee rv" aria-label="Client names"><div class="row">
+    <span>Johnson &amp; Johnson</span><span>QinetiQ</span><span>Elsevier</span><span>Thomas Pink</span><span>Department for Education</span><span>Amazing Apprenticeships</span><span>Johnson &amp; Johnson</span><span>QinetiQ</span><span>Elsevier</span><span>Thomas Pink</span><span>Department for Education</span><span>Amazing Apprenticeships</span>
+  </div></div>
+  <p class="note rv" style="margin-top:1rem">Proof bar copy: <em>“Trusted on set by”</em> — warmer than “clients include”, and only Pearldrop can say it.</p>
+</section>
+
+<!-- ═══════════════ SCENE 09 · BUILD NOTES ═══════════════ -->
+<section class="scene">
+  <div class="slate"><span>Scene 09</span><b>Build notes · backend hat on</b></div>
+  <h2 class="rv">Two honest ways to build it.</h2>
+  <div class="paths">
+    <div class="card rv">
+      <span class="tag">Path 1 · Evolve the stack</span>
+      <span class="head" style="font-size:1.3rem">WordPress + Elementor Pro, tuned hard</span>
+      <ul>
+        <li>Keep the CMS the team knows; rebuild templates on this system</li>
+        <li>GSAP ScrollTrigger for scrubs &amp; reveals (one small custom JS bundle)</li>
+        <li>Strip unused Elementor widgets; critical CSS; WebP/AVIF everywhere</li>
+        <li>Video via Vimeo Pro / Mux with poster facades — no player until intent</li>
+        <li>Fastest route; ceiling on hero fidelity and Core Web Vitals</li>
+      </ul>
+    </div>
+    <div class="card primary rv">
+      <span class="tag">Path 2 · Recommended</span>
+      <span class="head" style="font-size:1.3rem">Headless: WP admin + Next.js front end</span>
+      <ul>
+        <li>Editors keep WordPress; visitors get a static-fast custom front end</li>
+        <li>Scroll-scrubbed frame sequences, WebGL pearl, full motion system</li>
+        <li>Sub-second LCP is the pitch: the site itself proves production quality</li>
+        <li>This repo (pearlweb2026) becomes that front end</li>
+        <li>More build effort; pays for itself in the first enterprise pitch</li>
+      </ul>
+    </div>
+  </div>
+  <div class="budget rv">
+    <h3>Performance contract — the site must pass its own audition</h3>
+    <div class="budget-scroll"><table>
+      <tr><th>Metric</th><th>Budget</th></tr>
+      <tr><td>Largest Contentful Paint (4G, mid-range phone)</td><td>&lt; 1.8 s</td></tr>
+      <tr><td>Hero frame-sequence payload (lazy, progressive)</td><td>&lt; 2.5 MB</td></tr>
+      <tr><td>JavaScript on first load</td><td>&lt; 150 KB</td></tr>
+      <tr><td>Cumulative Layout Shift</td><td>&lt; 0.05</td></tr>
+      <tr><td>Interaction to Next Paint</td><td>&lt; 200 ms</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<footer>
+  <div class="slate"><span>Scene 10</span><b>Next steps</b></div>
+  <p class="head">Pick a hero. Everything else follows.</p>
+  <p class="lede">Decide between <strong>The Turn</strong> and <strong>The Pearl Lens</strong> (or the combined cut), sign off the palette and headline, and the next deliverable is a working homepage prototype in this repo — real scroll scrub, real reel, on this design system.</p>
+  <p class="note" style="margin-top:1.6rem">Treatment v1 · pearlweb2026 · colour sampled from the master logo · figures marked “confirm” need real numbers before build</p>
+</footer>
+
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveals */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* pearl eye tracking */
+  var pearl = document.getElementById('pearl'), iris = document.getElementById('iris');
+  if(pearl && !reduced){
+    addEventListener('pointermove', function(ev){
+      var r = pearl.getBoundingClientRect();
+      var cx = r.left + r.width/2, cy = r.top + r.height/2;
+      var dx = (ev.clientX - cx)/innerWidth, dy = (ev.clientY - cy)/innerHeight;
+      var m = r.width * 0.09;
+      iris.style.transform = 'translate(' + (dx*m) + 'px,' + (dy*m) + 'px)';
+    });
+  }
+
+  /* ---- Scene 04: particle head scroll scrub ---- */
+  var section = document.getElementById('turn');
+  var canvas = document.getElementById('headCanvas');
+  var headline = document.getElementById('turnHeadline');
+  var cue = document.getElementById('turnCue');
+  if(!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+
+  /* geometry: fibonacci-distributed points on a head-ish ellipsoid */
+  var pts = [];
+  var N = 1500, GA = Math.PI*(3 - Math.sqrt(5));
+  for(var i=0;i<N;i++){
+    var t = (i+0.5)/N;
+    var th = Math.acos(1-2*t), ph = GA*i;
+    var x = Math.sin(th)*Math.cos(ph), y = Math.cos(th), z = Math.sin(th)*Math.sin(ph);
+    var X = x*0.80, Y = y*1.04, Z = z*0.90;
+    if(Y < -0.35){ var f = Math.max(1-(-0.35-Y)*0.9, 0.42); X*=f; Z*=Math.max(f,0.55); } /* jaw */
+    if(Y > 0.6 && Z < 0){ Z *= 0.92; } /* flatter crown-back */
+    pts.push({x:X,y:Y,z:Z,k:0});
+  }
+  /* nose: bump on the front (+z) */
+  for(i=0;i<70;i++){
+    var a = Math.random()*Math.PI*2, rr = Math.sqrt(Math.random())*0.10;
+    var out = (1-rr/0.10)*0.17*Math.random();
+    pts.push({x:Math.cos(a)*rr*0.8, y:Math.sin(a)*rr*1.5-0.06, z:0.90+out, k:0});
+  }
+  /* eyes: two bright clusters */
+  [-1,1].forEach(function(s){
+    for(var j=0;j<26;j++){
+      var ea = Math.random()*Math.PI*2, er = Math.sqrt(Math.random())*0.055;
+      var ex = s*0.27 + Math.cos(ea)*er, ey = 0.16 + Math.sin(ea)*er;
+      var ez = 0.90*Math.sqrt(Math.max(0, 1-(ex/0.80)*(ex/0.80)-(ey/1.04)*(ey/1.04)));
+      pts.push({x:ex,y:ey,z:ez+0.015,k:1});
+    }
+  });
+
+  var W=0,H=0,dpr=1;
+  function resize(){
+    dpr = Math.min(devicePixelRatio||1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W*dpr; canvas.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  addEventListener('resize', resize); resize();
+
+  function ease(p){ return p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2; }
+
+  var progress = reduced ? 1 : 0;
+  function draw(now){
+    if(W !== canvas.clientWidth || H !== canvas.clientHeight) resize();
+    ctx.clearRect(0,0,W,H);
+    var p = ease(progress);
+    var ry = Math.PI*(1-p) + (reduced?0:Math.sin(now*0.0004)*0.05);
+    var rx = -0.05;
+    var cy0 = Math.cos(ry), sy0 = Math.sin(ry);
+    var cx0 = Math.cos(rx), sx0 = Math.sin(rx);
+    var scale = Math.min(W,H)*0.62, d = 3.1;
+    var cx = W/2, cyc = H/2 + H*0.02;
+    for(var i=0;i<pts.length;i++){
+      var q = pts[i];
+      var X = q.x*cy0 + q.z*sy0;
+      var Z = -q.x*sy0 + q.z*cy0;
+      var Y = q.y*cx0 - Z*sx0;
+      Z = q.y*sx0 + Z*cx0;
+      var s = scale/(Z+d);
+      var px = cx + X*s, py = cyc - Y*s;
+      var depth = (Z+1.3)/2.6; /* 0 far → 1 near */
+      var alpha = 0.08 + depth*depth*0.9;
+      var size = (0.5 + depth*1.9) * (q.k ? 1.5 : 1);
+      if(q.k){ ctx.fillStyle = 'rgba(83,213,249,'+Math.min(alpha*1.5,1)+')'; }
+      else   { ctx.fillStyle = 'rgba(27,159,232,'+alpha+')'; }
+      ctx.beginPath(); ctx.arc(px,py,size,0,6.2832); ctx.fill();
+    }
+    headline.classList.toggle('on', p > 0.78);
+    if(cue) cue.style.opacity = p > 0.15 ? 0 : 1;
+  }
+
+  function onScroll(){
+    if(reduced){ progress = 1; return; }
+    var r = section.getBoundingClientRect();
+    var total = r.height - innerHeight;
+    progress = Math.max(0, Math.min(1, -r.top/total));
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  (function loop(now){ draw(now||0); requestAnimationFrame(loop); })();
+})();
+</script>
